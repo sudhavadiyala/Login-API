@@ -31,15 +31,17 @@ public class AuthService implements IAuthService {
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
         
         try {
-            ResponseEntity<FakeStoreLoginResponseDto> dto = restTemplate.postForObject(URL, new HttpEntity<>(fakeStoreLoginRequestDto), FakeStoreLoginResponseDto.class);
-            if (dto.getBody().getToken() != null) {
-                formData.add("HttpHeaders.SET_COOKIE", dto.getBody().getToken());
+            FakeStoreLoginResponseDto dto = restTemplate.postForObject(URL, new HttpEntity<>(fakeStoreLoginRequestDto), FakeStoreLoginResponseDto.class);
+            if (dto.getToken() != null) {
+                formData.add("HttpHeaders.SET_COOKIE", dto.getToken());
                 return formData;
             }
         } catch (HttpClientErrorException e) {
             //formData.add("HttpHeaders.SET_COOKIE", null);
             return null;
         }
+
+        return null;
     }
     
 }
