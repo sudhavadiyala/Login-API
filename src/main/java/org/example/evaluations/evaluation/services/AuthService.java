@@ -33,7 +33,7 @@ public class AuthService implements IAuthService {
         try {
             FakeStoreLoginResponseDto dto = restTemplate.postForObject(URL, new HttpEntity<>(fakeStoreLoginRequestDto), FakeStoreLoginResponseDto.class);
             if (dto.getToken() != null) {
-                formData.add("HttpHeaders.SET_COOKIE", dto.getToken());
+                formData.add(HttpHeaders.SET_COOKIE, dto.getToken());
                 return formData;
             }
         } catch (HttpClientErrorException e) {
