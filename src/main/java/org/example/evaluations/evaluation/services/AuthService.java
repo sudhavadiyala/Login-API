@@ -1,6 +1,7 @@
 package org.example.evaluations.evaluation.services;
 
 import org.example.evaluations.evaluation.dtos.FakeStoreLoginRequestDto;
+import org.example.evaluations.evaluation.dtos.FakeStoreLoginResponseDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
@@ -26,21 +27,14 @@ public class AuthService implements IAuthService {
         RestTemplate restTemplate = new RestTemplate();
         String url = "https://fakestoreapi.com/auth/login";
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-
-
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
-        formData.add("username", "kevinryan");
-        formData.add("password", "kev02937@");
-
-        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(formData, headers);
-
+        
         try {
-            String token = restTemplate.postForObject(URL, request, String.class);
-            formData.add("HttpHeaders.SET_COOKIE", token);
+            FakeStoreLoginResponseDto dto = restTemplate.postForObject(URL, new HttpEntity<>(fakeStoreLoginRequestDto), FakeStoreLoginResponseDto.class);
+            formData.add("HttpHeaders.SET_COOKIE", dto.getToken());
             return formData;
         } catch (HttpClientErrorException e) {
+            formData.add("HttpHeaders.SET_COOKIE", null);
             return null;
         }
     }
