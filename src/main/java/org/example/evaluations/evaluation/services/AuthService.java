@@ -7,6 +7,7 @@ import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -30,11 +31,13 @@ public class AuthService implements IAuthService {
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
         
         try {
-            FakeStoreLoginResponseDto dto = restTemplate.postForObject(URL, new HttpEntity<>(fakeStoreLoginRequestDto), FakeStoreLoginResponseDto.class);
-            formData.add("HttpHeaders.SET_COOKIE", dto.getToken());
-            return formData;
+            ResponseEntity<FakeStoreLoginResponseDto> dto = restTemplate.postForObject(URL, new HttpEntity<>(fakeStoreLoginRequestDto), FakeStoreLoginResponseDto.class);
+            if (dto.getBody().getToken() != null) {
+                formData.add("HttpHeaders.SET_COOKIE", dto.getBody().getToken());
+                return formData;
+            }
         } catch (HttpClientErrorException e) {
-            formData.add("HttpHeaders.SET_COOKIE", null);
+            //formData.add("HttpHeaders.SET_COOKIE", null);
             return null;
         }
     }
