@@ -37,7 +37,6 @@ public class AuthService implements IAuthService {
                 return formData;
             }
         } catch (HttpClientErrorException e) {
-            //formData.add("HttpHeaders.SET_COOKIE", null);
             return null;
         }
 
