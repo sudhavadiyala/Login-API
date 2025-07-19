@@ -22,9 +22,10 @@ public class AuthController {
     public ResponseEntity<String> login(@RequestBody FakeStoreLoginRequestDto dto) {
         MultiValueMap<String, String> res = authService.login(dto);
         if (res == null) {
-            return new ResponseEntity<>("login failed", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>("login failed",
+            null,  HttpStatus.UNAUTHORIZED);
         } else {
-            return new ResponseEntity<>("login successful", HttpStatus.OK);
+            return new ResponseEntity<>("login successful", res,  HttpStatus.OK);
         }
     }
 }
