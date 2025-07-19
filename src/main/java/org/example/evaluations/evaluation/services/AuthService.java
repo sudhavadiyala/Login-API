@@ -43,7 +43,6 @@ public class AuthService implements IAuthService {
         } catch (HttpClientErrorException e) {
             return null;
         }
-        }
-        
     }
+    
 }
