@@ -18,25 +18,17 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class AuthService implements IAuthService {
 
-    private String URL = "https://fakestoreapi.com/auth/login";
-    
+    @Autowired
+    private RestTemplateBuilder restTemplateBuilder;
 
     public MultiValueMap<String, String> login(FakeStoreLoginRequestDto fakeStoreLoginRequestDto) {
-        
-        String url = "https://fakestoreapi.com/auth/login";
-
-        MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
-        
+        MultiValueMap<String,String> headers = new LinkedMultiValueMap<>();
+        RestTemplate restTemplate = restTemplateBuilder.build();
         try {
-            ResponseEntity<FakeStoreLoginResponseDto> dto = 
-            new RestTemplateBuilder().build().postForEntity(
-                URL,
-                new HttpEntity<>(fakeStoreLoginRequestDto), 
-                FakeStoreLoginResponseDto.class);
-                formData.add(HttpHeaders.SET_COOKIE, dto.getBody().getToken());
-                return formData;
-            
-        } catch (HttpClientErrorException e) {
+            ResponseEntity<FakeStoreLoginResponseDto> fakeStoreLoginResponseDtoResponseEntity = restTemplate.postForEntity("https://fakestoreapi.com/auth/login", fakeStoreLoginRequestDto, FakeStoreLoginResponseDto.class);
+            headers.add(HttpHeaders.SET_COOKIE, fakeStoreLoginResponseDtoResponseEntity.getBody().getToken());
+            return headers;
+        }catch (HttpClientErrorException exception) {
             return null;
         }
     }
