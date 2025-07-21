@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -29,8 +30,9 @@ public class AuthService implements IAuthService {
         
         try {
             ResponseEntity<FakeStoreLoginResponseDto> dto = 
-            new RestTemplateBuilder().build().postForEntity(
-                URL, 
+            new RestTemplateBuilder().build().exchange(
+                URL,
+                HttpMethod.POST,
                 new HttpEntity<>(fakeStoreLoginRequestDto), 
                 FakeStoreLoginResponseDto.class);
             if (dto.getBody().getToken() != null) {
