@@ -23,27 +23,22 @@ public class AuthService implements IAuthService {
 
     public MultiValueMap<String, String> login(FakeStoreLoginRequestDto fakeStoreLoginRequestDto) {
         
-        
         String url = "https://fakestoreapi.com/auth/login";
 
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
         
         try {
             ResponseEntity<FakeStoreLoginResponseDto> dto = 
-            new RestTemplateBuilder().build().exchange(
+            new RestTemplateBuilder().build().postForEntity(
                 URL,
-                HttpMethod.POST,
                 new HttpEntity<>(fakeStoreLoginRequestDto), 
                 FakeStoreLoginResponseDto.class);
-            if (dto.getBody().getToken() != null) {
                 formData.add(HttpHeaders.SET_COOKIE, dto.getBody().getToken());
                 return formData;
-            }
+            
         } catch (HttpClientErrorException e) {
             return null;
         }
-
-        return null;
     }
     
 }
